@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  financial-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+      args:
+        UV_INDEX_GITLAB_USERNAME: ${UV_INDEX_GITLAB_USERNAME:-__token__}
+        UV_INDEX_GITLAB_PASSWORD: ${UV_INDEX_GITLAB_PASSWORD}
+    ports:
+      - "8000:8000"
+      - "5678:5678"  # Debugpy port
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - ./logs:/app/logs
+    command: tail -f /dev/null
+    restart: unless-stopped

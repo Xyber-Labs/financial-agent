@@ -1,0 +1,9 @@
+{
+  "prompt": "Investment Analysis Request:\n- Tokens: {tokens}\n- Amounts: {amounts}\n- Blockchains: {blockchains}\n- Risk Tolerance: {risk_tolerance}\n- Investment Horizon: {investment_horizon}\n\nAvailable AAVE Market Data:\n{aave_data}\n\nPlease provide investment advice strictly selecting from the provided AAVE dataset only.\nYour response MUST match this Pydantic schema exactly:\n{response_schema}",
+  "config": {},
+  "labels": ["template"],
+  "metadata": {
+    "description": "Financial analysis request template - formats user request for financial_expert_prompt",
+    "type": "template"
+  }
+}
